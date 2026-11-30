@@ -252,29 +252,47 @@ struct PigView: View {
         // Show the matching die face. For a roll of 4, the symbol is "die.face.4.fill".
         dieSymbol1 = "die.face.\(roll1).fill"
         dieSymbol2 = "die.face.\(roll2).fill"
-
-        if roll1 == 1{
-            // A 1 wipes out the turn total and ends the turn.
-            message = "Oh no, a 1! Player \(currentPlayer) loses \(turnTotal) points."
-            turnTotal = 0
-            switchPlayer()
-        }else if roll2 == 1 && NewDice == true{
-            // A 1 wipes out the turn total and ends the turn.
-            message = "Oh no, a 1! Player \(currentPlayer) loses \(turnTotal) points."
-            turnTotal = 0
-            switchPlayer()
-        } else {
-            // Any other roll is added to the turn total.
-            turnTotal += roll1
-            
-            if NewDice == true{
-                turnTotal += roll2
+        
+        
+        // Asks if double dice mode is active
+        if NewDice == false {
+            if roll1 == 1{
+                // A 1 wipes out the turn total and ends the turn.
+                message = "Oh no, a 1! Player \(currentPlayer) loses \(turnTotal) points."
+                turnTotal = 0
+                switchPlayer()
+            }else if roll2 == 1 && NewDice == true{
+                // A 1 wipes out the turn total and ends the turn.
+                message = "Oh no, a 1! Player \(currentPlayer) loses \(turnTotal) points."
+                turnTotal = 0
+                switchPlayer()
+            } else {
+                // Any other roll is added to the turn total.
+                turnTotal += roll1
+                
+                if NewDice == true{
+                    turnTotal += roll2
+                }
+                // TRY: Change this message.
+                if NewDice == true{
+                    message = "You rolled a \(roll1) and a \(roll2). Roll again, or hold?"
+                }else {
+                    message = "You rolled a \(roll1). Roll again, or hold?"
+                }
             }
-            // TRY: Change this message.
-            if NewDice == true{
-                message = "You rolled a \(roll1) and a \(roll2). Roll again, or hold?"
-            }else {
-                message = "You rolled a \(roll1). Roll again, or hold?"
+        } else { // if it isnt active it will provide the given:
+            
+            if roll1 == roll2{
+                
+                // A double wipes out the turn total and ends the turn.
+                message = "Oh no, a 1! Player \(currentPlayer) loses \(turnTotal) points."
+                turnTotal = 0
+                switchPlayer()
+            } else {
+                // Any other roll is added to the turn total.
+                turnTotal += roll1
+                turnTotal += roll2
+                
             }
         }
         TextFieldDisabled = true
@@ -310,8 +328,6 @@ struct PigView: View {
         message = "Player \(currentPlayer) banked \(turnTotal) points."
         turnTotal = 0
         
-       
-        
         if playerOneScore >= winningScore {
             
             GameOver = "PLAYER ONE WINS"
@@ -323,8 +339,6 @@ struct PigView: View {
             gameIsOver = true
             P2TotalWins += 1
             
-            
-
         }
         isHoldClicked = true
         if !gameIsOver{
@@ -364,7 +378,7 @@ struct PigView: View {
         isRollDieClicked = false
         isHoldClicked = false
     }
-    func MoreDice(){
+    func MoreDice() {
         if NewDice == true {
             
             NewDice = false

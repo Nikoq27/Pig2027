@@ -15,6 +15,7 @@ You against a friend. You move first, then your friend's turn
 - Reset button after a win & disabled other buttons once game is over (Used !gameIsOver{} to disable buttons once game is actually over)
 - Win credits (e.g "PLAYER ONE WINS") (Used V-Stacks & H-Stacks to create text right where I want it on the screen)
 - Added a double dice feature where the players can pick to play with either one or two dices (Turned )
+- Added a feature where in double dice mode, you can only lose your score if both dice match (e.g 4 and 4, 5 and 5, 1 and 1)
  
 ## Credits
  
@@ -93,3 +94,17 @@ Should happen: Gives the score for only 1 die (e.g 1-6)
 Did happen: Gives the score for only 1 die (e.g 1-6)
 
 Status: SUCCESS
+
+6. 
+
+Test: Double dice feature where player only loses when rolling doubles
+
+Chosen input: Playing with 2 dice and playing with a single die
+
+Should happen: The player only loses when both dies match and nothing should change with a single die
+
+Did happen:The player only lost when both dies matched and nothing happened with a single die
+
+Status: SUCCESS
+
+
